@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Effect</title>
+    <style>
+        .typing {
+            font-family: monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 0.15em solid black;
+            animation: caret 0.75s step-end infinite;
+            display: inline-block;
+        }
+
+        @keyframes caret {
+            from, to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="typing" class="typing"></div>
+
+    <script>
+        const text = "这是一个打字效果的示例。";
+        const typingElement = document.getElementById('typing');
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                typingElement.textContent += text.charAt(index);
+                index++;
+                setTimeout(type, 100); // 调整打字速度
+            }
+        }
+
+        type();
+    </script>
+</body>
+</html>
